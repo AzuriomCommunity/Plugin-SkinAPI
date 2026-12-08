@@ -11,7 +11,6 @@ use Azuriom\Plugin\SkinApi\Middleware\MergeSkinIntoAuthResponse;
 use Azuriom\Plugin\SkinApi\Models\Skin;
 use Azuriom\Plugin\SkinApi\Render\AvatarRenderer;
 use Azuriom\Plugin\SkinApi\Render\RenderType;
-use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 
@@ -48,8 +47,7 @@ class SkinApiServiceProvider extends BasePluginServiceProvider
      */
     public function boot(): void
     {
-        $kernel = $this->app->make(Kernel::class);
-        $kernel->appendMiddlewareToGroup('api', MergeSkinIntoAuthResponse::class);
+        $this->router->pushMiddlewareToGroup('api', MergeSkinIntoAuthResponse::class);
 
         $this->loadViews();
 
